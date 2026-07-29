@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "d0045a131ad97545ac97",
+  "position": {
+    "x": 107.36624093890232,
+    "y": 517.74387297204009,
+    "z": 2000,
+    "height": 157.47048671039008,
+    "width": 286.30997583707284,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "contracts"
+                        }
+                      },
+                      "Property": "mrr"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(contracts.mrr)",
+              "nativeQueryRef": "Sum of mrr"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "contracts"
+                      }
+                    },
+                    "Property": "mrr"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

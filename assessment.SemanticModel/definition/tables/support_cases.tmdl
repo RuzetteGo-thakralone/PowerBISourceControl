@@ -1,0 +1,103 @@
+table support_cases
+	lineageTag: bbf99ea2-62aa-4a87-b854-1109a4131125
+
+	column case_id
+		dataType: string
+		lineageTag: 68a79ffa-ec3e-4ccc-8a1e-9bbd3c1cd12c
+		summarizeBy: none
+		sourceColumn: case_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_id
+		dataType: string
+		lineageTag: 6f767ea1-1da8-4bca-8b91-c01b824f9b77
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column property_code
+		dataType: string
+		lineageTag: 6cbba212-f77d-4a4e-a3de-a02202816a33
+		summarizeBy: none
+		sourceColumn: property_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 39e949fe-560f-4853-9e00-63e3dd8d5ec1
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a0a35373-064e-4e32-a1ba-583da51f60ca
+		summarizeBy: none
+		sourceColumn: created_date
+
+		variation Variation
+			isDefault
+			relationship: acbbf07d-491e-4693-8c10-02ad58fce439
+			defaultHierarchy: LocalDateTable_dfa4dea6-4411-4539-a356-3de27ccc2563.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column closed_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0f99db2b-1c8d-45fc-95b0-8cecfcab38bb
+		summarizeBy: none
+		sourceColumn: closed_date
+
+		variation Variation
+			isDefault
+			relationship: 671dfcf8-a3d5-4e26-91ea-efafb88864eb
+			defaultHierarchy: LocalDateTable_4afea938-1cf5-4d1d-b3ae-8a099c30aab3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column status
+		dataType: string
+		lineageTag: 3e1f2e72-7176-4348-9946-0fa4c466cc45
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: string
+		lineageTag: 71769429-6144-48b9-a3c8-52165dcd7d3b
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column case_type
+		dataType: string
+		lineageTag: 7dae8909-5bbc-4fb0-81ee-b52335e363e5
+		summarizeBy: none
+		sourceColumn: case_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition support_cases = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\RuzetteValerieCGo\Downloads\support_cases.csv"), [Delimiter = ",", Columns = 9, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"case_id", type text}, {"account_id", type text}, {"property_code", type text}, {"product_id", type text}, {"created_date", type date}, {"closed_date", type date}, {"status", type text}, {"severity", type text}, {"case_type", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

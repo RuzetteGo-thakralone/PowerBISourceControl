@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "d3f4719f19a69a3c2183",
+  "position": {
+    "x": 107.36624093890232,
+    "y": 338.80013807386956,
+    "z": 1000,
+    "height": 157.47048671039008,
+    "width": 286.30997583707284,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "contracts"
+                    }
+                  },
+                  "Property": "ActiveContracts"
+                }
+              },
+              "queryRef": "contracts.ActiveContracts",
+              "nativeQueryRef": "ActiveContracts"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "contracts"
+                  }
+                },
+                "Property": "ActiveContracts"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

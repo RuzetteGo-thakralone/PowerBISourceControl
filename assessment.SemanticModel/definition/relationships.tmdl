@@ -1,0 +1,29 @@
+relationship 3ede5802-4224-4e4f-ac9d-c90ce3bd5f42
+	joinOnDateBehavior: datePartOnly
+	fromColumn: accounts.start_date
+	toColumn: LocalDateTable_15f0f2ff-a601-4359-8121-b50effef2257.Date
+
+relationship 95c3db54-71db-4168-972b-4fb62170dc84
+	joinOnDateBehavior: datePartOnly
+	fromColumn: contracts.renewal_date
+	toColumn: LocalDateTable_0fb0ab8b-5c52-4827-bf76-7768045d69a0.Date
+
+relationship AutoDetected_56522bec-dcdd-44cb-8fec-08992cf35df9
+	fromColumn: contracts.account_id
+	toColumn: accounts.account_id
+
+relationship 097897fd-de24-45ed-a647-025b926e0ca6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: product_usage.usage_month
+	toColumn: LocalDateTable_fde16b3a-adef-47f1-bf17-3d8f5853e559.Date
+
+relationship acbbf07d-491e-4693-8c10-02ad58fce439
+	joinOnDateBehavior: datePartOnly
+	fromColumn: support_cases.created_date
+	toColumn: LocalDateTable_dfa4dea6-4411-4539-a356-3de27ccc2563.Date
+
+relationship 671dfcf8-a3d5-4e26-91ea-efafb88864eb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: support_cases.closed_date
+	toColumn: LocalDateTable_4afea938-1cf5-4d1d-b3ae-8a099c30aab3.Date
+

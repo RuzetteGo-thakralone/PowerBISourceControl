@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-PH
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["accounts","contracts","product_usage","support_cases"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table accounts
+ref table DateTableTemplate_cde862d3-3958-4af0-9218-9d1a66f27fe9
+ref table LocalDateTable_15f0f2ff-a601-4359-8121-b50effef2257
+ref table contracts
+ref table LocalDateTable_0fb0ab8b-5c52-4827-bf76-7768045d69a0
+ref table product_usage
+ref table LocalDateTable_fde16b3a-adef-47f1-bf17-3d8f5853e559
+ref table support_cases
+ref table LocalDateTable_dfa4dea6-4411-4539-a356-3de27ccc2563
+ref table LocalDateTable_4afea938-1cf5-4d1d-b3ae-8a099c30aab3
+
+ref cultureInfo en-US
+

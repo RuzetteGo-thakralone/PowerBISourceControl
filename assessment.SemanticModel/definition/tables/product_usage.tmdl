@@ -1,0 +1,77 @@
+table product_usage
+	lineageTag: 84ab851a-d46d-4801-979c-65773d30b29a
+
+	measure TotalProduct = DISTINCTCOUNT(product_usage[product_id])
+		formatString: 0
+		lineageTag: af2eef0e-8fe3-4e20-9ba0-a1187b7bce38
+
+	column property_code
+		dataType: string
+		lineageTag: 450f5ebc-f9b6-4415-9269-ab822b3b6090
+		summarizeBy: none
+		sourceColumn: property_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: a10feaf4-2c86-45ed-9324-6798ca83021c
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column usage_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 69813e91-e8e3-4a5e-9a36-1b87d0b482e5
+		summarizeBy: none
+		sourceColumn: usage_month
+
+		variation Variation
+			isDefault
+			relationship: 097897fd-de24-45ed-a647-025b926e0ca6
+			defaultHierarchy: LocalDateTable_fde16b3a-adef-47f1-bf17-3d8f5853e559.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column active_users
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f9449e5-ecc2-4828-b7bc-0ee371ba86b6
+		summarizeBy: sum
+		sourceColumn: active_users
+
+		annotation SummarizationSetBy = Automatic
+
+	column feature_events
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c3c6664-be27-45c8-8fc7-befc733180fc
+		summarizeBy: sum
+		sourceColumn: feature_events
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_system
+		dataType: string
+		lineageTag: 5134559a-f93f-476f-beba-275c15419b9a
+		summarizeBy: none
+		sourceColumn: source_system
+
+		annotation SummarizationSetBy = Automatic
+
+	partition product_usage = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\RuzetteValerieCGo\Downloads\product_usage.csv"), [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"property_code", type text}, {"product_id", type text}, {"usage_month", type date}, {"active_users", Int64.Type}, {"feature_events", Int64.Type}, {"source_system", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

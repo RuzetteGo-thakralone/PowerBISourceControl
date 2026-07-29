@@ -1,0 +1,101 @@
+table accounts
+	lineageTag: f5780e46-473b-47be-bace-17076c217af3
+
+	measure TotalAccounts = DISTINCTCOUNT(accounts[account_id])
+		formatString: 0
+		lineageTag: 8dc71558-9e0c-4e7b-a5e9-945484c2db22
+
+	column account_id
+		dataType: string
+		lineageTag: af77b663-7425-46f8-8929-9c1c7fa9ad4e
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_name
+		dataType: string
+		lineageTag: 30ca41fa-a48f-4e89-b437-165e803327b3
+		summarizeBy: none
+		sourceColumn: account_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_account
+		dataType: string
+		lineageTag: aaf059ef-f8b8-4f4e-8b53-5561f26b5d4c
+		summarizeBy: none
+		sourceColumn: parent_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: 0bd27101-19ab-4123-8312-4da7ea6bbb55
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 6d7c448a-a114-437d-bc88-f41f539b7ce6
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column market
+		dataType: string
+		lineageTag: 5cfb3243-1018-40d2-ab65-1bd006d48e8c
+		summarizeBy: none
+		sourceColumn: market
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_status
+		dataType: string
+		lineageTag: 188102b1-a16f-4299-a3b2-e4912aa41a97
+		summarizeBy: none
+		sourceColumn: account_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column crm_property_code
+		dataType: string
+		lineageTag: d75a9dfa-a9ff-4b62-9d4f-81e9e4cd13b9
+		summarizeBy: none
+		sourceColumn: crm_property_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 29a73049-4589-4158-be5b-bb542e4d2c15
+		summarizeBy: none
+		sourceColumn: start_date
+
+		variation Variation
+			isDefault
+			relationship: 3ede5802-4224-4e4f-ac9d-c90ce3bd5f42
+			defaultHierarchy: LocalDateTable_15f0f2ff-a601-4359-8121-b50effef2257.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition accounts = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\RuzetteValerieCGo\Downloads\accounts.csv"), [Delimiter = ",", Columns = 9, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"account_id", type text}, {"account_name", type text}, {"parent_account", type text}, {"segment", type text}, {"region", type text}, {"market", type text}, {"account_status", type text}, {"crm_property_code", type text}, {"start_date", type date}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

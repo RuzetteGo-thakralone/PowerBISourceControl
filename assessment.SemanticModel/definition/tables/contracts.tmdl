@@ -1,0 +1,88 @@
+table contracts
+	lineageTag: 8ba70d9f-be3a-420a-9525-98c6b6c5b044
+
+	measure ActiveContracts = CALCULATE(COUNTROWS(contracts),contracts[contract_status] = "Active")
+		formatString: 0
+		lineageTag: 19a798cf-e09f-44d6-88d6-6915eb122252
+
+	measure ContractsRenewalin90days = CALCULATE(COUNTROWS(contracts),contracts[renewal_date] >= TODAY(), contracts[renewal_date] <= TODAY() +90)
+		formatString: 0
+		lineageTag: 28932106-40e1-40de-9c97-65487829a519
+
+	column contract_id
+		dataType: string
+		lineageTag: 6f45c8dd-487e-420d-b7ec-4c41b44863c4
+		summarizeBy: none
+		sourceColumn: contract_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_id
+		dataType: string
+		lineageTag: 10b3efc7-7486-4f6c-a595-b120f5cd1064
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 3a3e3c86-e7ed-4f2f-92a7-bd33907052a7
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column mrr
+		dataType: int64
+		formatString: 0
+		lineageTag: 63190f68-0761-49e1-8fb3-74be863d14b7
+		summarizeBy: sum
+		sourceColumn: mrr
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_status
+		dataType: string
+		lineageTag: 762626fb-4a1a-4111-9b0b-71cd97b9e0b6
+		summarizeBy: none
+		sourceColumn: contract_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column renewal_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 15e85363-945d-4202-b62c-9043583c3787
+		summarizeBy: none
+		sourceColumn: renewal_date
+
+		variation Variation
+			isDefault
+			relationship: 95c3db54-71db-4168-972b-4fb62170dc84
+			defaultHierarchy: LocalDateTable_0fb0ab8b-5c52-4827-bf76-7768045d69a0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column billing_term
+		dataType: string
+		lineageTag: b5ed581c-6bc5-45f7-a729-0ac30452fdff
+		summarizeBy: none
+		sourceColumn: billing_term
+
+		annotation SummarizationSetBy = Automatic
+
+	partition contracts = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\RuzetteValerieCGo\Downloads\contracts.csv"), [Delimiter = ",", Columns = 7, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"contract_id", type text}, {"account_id", type text}, {"product_id", type text}, {"mrr", Int64.Type}, {"contract_status", type text}, {"renewal_date", type date}, {"billing_term", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
